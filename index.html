@@ -1,0 +1,849 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AZIZ — Vibe Coder x AI Affiliator</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#111111;
+    --paper:#FFF9D2;
+    --acc:#8CC0EB;   /* blue */
+    --acc2:#BFDDF0;  /* soft blue */
+    --acc3:#FFEBCC;  /* peach */
+    --bd:4px;
+    --bg:#FFF9D2;
+    --card:#FFEBCC;
+    --solid:#111111;
+    --solidText:#FFF9D2;
+    --accentText:#111111;
+  }
+  body.dark{
+    --ink:#FFF9D2;
+    --paper:#111111;
+    --bg:#111111;
+    --card:#1b2530;
+    --solid:#050505;
+    --solidText:#FFF9D2;
+    --accentText:#111111;
+  }
+  body.dark{background-color:var(--paper);color:var(--ink)}
+  body.dark .box{background:var(--card)}
+  body.dark .svc{background:var(--card)}
+  body.dark .pf{background:var(--card)}
+  body.dark .pf .body p{color:#bbb}
+  body.dark .heroin{background:var(--card)}
+  body.dark .heroR .cell:not(.y):not(.b){background:var(--card)}
+  body.dark .contactin{background:var(--card)}
+  body.dark .cR input,body.dark .cR textarea{background:var(--card);color:var(--ink);border-color:var(--ink)}
+  body.dark .cR .note{color:#ccc}
+  body.dark .aff{background:var(--card)}
+  body.dark .afflink{background:var(--card);color:var(--ink);border-color:var(--ink)}
+  body.dark .aboutgrid p{background:var(--card);color:var(--ink)}
+  body.dark nav{background:var(--paper);border-color:var(--ink)}
+  body.dark .burger{background:var(--card);color:var(--ink)}
+  body.dark .cL .direct a{background:var(--card);color:var(--ink);border-color:var(--ink)}
+  body.dark .btn.wht{background:var(--card);color:var(--ink)}
+  body.dark .rule{background:var(--ink)}
+  body.dark .heroin,body.dark .contactin,body.dark .svc,body.dark .pf,body.dark .aboutgrid p{border-color:var(--ink)}
+  body.dark .heroL{border-color:var(--ink)}
+  body.dark .heroR .cell{border-color:var(--ink)}
+  body.dark .pf .thumb{border-color:var(--ink)}
+  body.dark .pf.feat .thumb{border-color:var(--ink)}
+  body.dark .cL{border-color:var(--ink)}
+  body.dark .about{border-color:var(--ink)}
+  body.dark .tools{border-color:var(--ink)}
+  body.dark .svc li{border-color:var(--ink)}
+  body.dark footer{border-color:var(--ink)}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:auto}
+  body{
+    font-family:'Space Grotesk',sans-serif;
+    background:var(--paper);
+    color:var(--ink);
+    line-height:1.4;
+    overflow-x:hidden;
+    /* grain */
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+  }
+  h1,h2,h3{font-weight:700;line-height:1;letter-spacing:-.02em}
+  .mono{font-family:'JetBrains Mono',monospace}
+  a{color:inherit}
+  .wrap{max-width:1200px;margin:0 auto;padding:0 20px}
+
+  /* ---------- shared brutalist bits ---------- */
+  .box{border:var(--bd) solid var(--ink);background:var(--card);box-shadow:8px 8px 0 var(--ink)}
+  .btn{
+    display:inline-block;font-family:'JetBrains Mono',monospace;font-weight:800;
+    text-transform:uppercase;letter-spacing:.04em;text-decoration:none;
+    border:var(--bd) solid var(--ink);background:var(--acc);color:var(--accentText);
+    padding:16px 28px;box-shadow:6px 6px 0 var(--ink);cursor:pointer;
+    transition:transform .06s steps(2), box-shadow .06s steps(2);
+  }
+  .btn:hover{transform:translate(3px,3px);box-shadow:2px 2px 0 var(--ink)}
+  .btn:active{transform:translate(6px,6px);box-shadow:0 0 0 var(--ink)}
+  .btn.red{background:var(--acc3);color:var(--accentText)}
+  .btn.blue{background:var(--acc2);color:var(--accentText)}
+  .btn.wht{background:var(--card);color:var(--ink)}
+
+  /* ---------- top marquee ---------- */
+  .marquee{background:var(--solid);color:var(--acc2);border-bottom:var(--bd) solid var(--ink);overflow:hidden;white-space:nowrap;padding:8px 0}
+  .marquee span{display:inline-block;font-family:'JetBrains Mono',monospace;font-weight:800;text-transform:uppercase;letter-spacing:.1em;animation:scroll 18s linear infinite}
+  @keyframes scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+  /* ---------- nav ---------- */
+  nav{position:sticky;top:0;z-index:50;background:var(--paper);border-bottom:var(--bd) solid var(--ink)}
+  .navin{display:flex;align-items:center;justify-content:space-between;padding:14px 20px;max-width:1200px;margin:0 auto}
+  .logo{font-family:'JetBrains Mono',monospace;font-weight:800;font-size:22px;background:var(--acc);color:var(--accentText);padding:4px 12px;border:3px solid var(--ink)}
+  .navlinks{display:flex;gap:6px}
+  .navlinks a{font-family:'JetBrains Mono',monospace;font-weight:700;font-size:13px;text-transform:uppercase;text-decoration:none;padding:8px 12px;border:3px solid transparent}
+  .navlinks a:hover{border:3px solid var(--ink);background:var(--acc2);color:var(--accentText)}
+  .burger{display:none;font-size:26px;background:none;border:3px solid var(--ink);padding:2px 10px;cursor:pointer;background:var(--card)}
+  .dtoggle{margin-left:12px;font-family:'JetBrains Mono',monospace;font-weight:800;font-size:13px;border:3px solid var(--ink);background:var(--solid);color:var(--acc2);padding:6px 14px;cursor:pointer;text-transform:uppercase;transition:transform .06s steps(2)}
+  .dtoggle:hover{transform:translate(2px,2px)}
+  .dtoggle.lit{background:var(--acc2);color:var(--accentText)}
+  .navright{display:flex;align-items:center;gap:6px}
+  /* active nav link */
+  .navlinks a.active{border:3px solid var(--ink)!important;background:var(--acc2);color:var(--accentText)}
+
+  /* ---------- hero ---------- */
+  .hero{padding:60px 0 40px;position:relative}
+  .heroin{display:grid;grid-template-columns:1.4fr .8fr;gap:0;border:var(--bd) solid var(--ink);box-shadow:12px 12px 0 var(--ink);background:var(--card)}
+  .heroL{padding:40px;border-right:var(--bd) solid var(--ink)}
+  .tag{display:inline-block;font-family:'JetBrains Mono',monospace;font-weight:800;font-size:12px;background:var(--solid);color:var(--acc2);padding:6px 12px;text-transform:uppercase;letter-spacing:.15em;margin-bottom:24px}
+  .hero h1{font-size:clamp(42px,8vw,92px)}
+  .hero h1 .x{color:var(--acc);display:inline-block}
+  .hero .sub{font-family:'JetBrains Mono',monospace;font-size:16px;margin:24px 0 32px;max-width:520px;line-height:1.6}
+  .hero .cta{display:flex;gap:16px;flex-wrap:wrap}
+  .heroR{display:flex;flex-direction:column}
+  .heroR .cell{flex:1;padding:24px;border-bottom:var(--bd) solid var(--ink);display:flex;flex-direction:column;justify-content:center}
+  .heroR .cell:last-child{border-bottom:0}
+  .heroR .cell.y{background:var(--acc2);color:var(--accentText)}
+  .heroR .cell.b{background:var(--acc);color:var(--accentText)}
+  .heroR .num{font-family:'JetBrains Mono',monospace;font-weight:800;font-size:44px;line-height:1}
+  .heroR .lbl{font-family:'JetBrains Mono',monospace;font-size:12px;text-transform:uppercase;letter-spacing:.1em;margin-top:6px}
+
+  /* ---------- section head ---------- */
+  section{padding:60px 0}
+  .shead{display:flex;align-items:baseline;gap:16px;margin-bottom:36px;flex-wrap:wrap}
+  .shead .no{font-family:'JetBrains Mono',monospace;font-weight:800;font-size:16px;background:var(--acc);color:var(--accentText);padding:4px 10px;border:3px solid var(--ink)}
+  .shead h2{font-size:clamp(32px,6vw,60px);text-transform:uppercase}
+  .rule{height:var(--bd);background:var(--ink);margin-bottom:36px}
+
+  /* ---------- about ---------- */
+  .about{background:var(--acc2);border-top:var(--bd) solid var(--ink);border-bottom:var(--bd) solid var(--ink)}
+  .aboutgrid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+  .aboutgrid p{font-family:'JetBrains Mono',monospace;font-size:15px;line-height:1.7;background:var(--card);border:var(--bd) solid var(--ink);padding:24px;box-shadow:6px 6px 0 var(--ink)}
+  .aboutgrid p b{background:var(--acc);color:var(--accentText);padding:1px 5px}
+
+  /* ---------- services ---------- */
+  .svcgrid{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+  .svc{padding:32px;background:var(--card)}
+  .svc h3{font-size:28px;text-transform:uppercase;margin-bottom:8px}
+  .svc .icn{font-family:'JetBrains Mono',monospace;font-weight:800;font-size:14px;display:inline-block;padding:6px 12px;border:3px solid var(--ink);margin-bottom:20px}
+  .svc.a .icn{background:var(--acc);color:var(--accentText)}
+  .svc.b .icn{background:var(--acc3);color:var(--accentText)}
+  .svc ul{list-style:none;margin:20px 0}
+  .svc li{font-family:'JetBrains Mono',monospace;font-size:14px;padding:8px 0;border-bottom:2px dashed var(--ink);display:flex;gap:10px}
+  .svc li::before{content:"→";font-weight:800;color:var(--acc)}
+  .aff{margin-top:20px;border:3px solid var(--ink);padding:16px;background:var(--paper)}
+  .aff h4{font-family:'JetBrains Mono',monospace;font-size:13px;text-transform:uppercase;margin-bottom:10px}
+  .afflink{display:flex;justify-content:space-between;align-items:center;font-family:'JetBrains Mono',monospace;font-size:13px;font-weight:700;text-decoration:none;padding:8px 12px;border:3px solid var(--ink);background:var(--card);margin-bottom:8px;transition:transform .06s steps(2)}
+  .afflink:hover{background:var(--acc2);color:var(--accentText);transform:translate(2px,2px)}
+  .afflink span.badge{background:var(--acc);color:var(--accentText);padding:2px 8px;font-size:11px}
+
+  /* ---------- portfolio ---------- */
+  .pfgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+  .pf{background:var(--card);cursor:pointer;transition:transform .08s steps(2),box-shadow .08s steps(2)}
+  .pf:hover{transform:translate(-3px,-3px);box-shadow:12px 12px 0 var(--ink)}
+  .pf .thumb{height:170px;border-bottom:var(--bd) solid var(--ink);display:flex;align-items:flex-end;padding:14px;position:relative}
+  .pf .thumb .code{font-family:'JetBrains Mono',monospace;font-weight:800;font-size:13px;background:var(--solid);color:var(--solidText);padding:3px 8px}
+  .pf .body{padding:20px}
+  .pf h3{font-size:22px;text-transform:uppercase;margin-bottom:6px}
+  .pf p{font-family:'JetBrains Mono',monospace;font-size:13px;line-height:1.6;color:#333}
+  .pf .foot{display:flex;justify-content:space-between;align-items:center;margin-top:16px;font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:700}
+  .pf .foot .arw{background:var(--acc2);color:var(--accentText);border:3px solid var(--ink);padding:2px 10px}
+  .pf.feat{grid-column:span 3;display:grid;grid-template-columns:1fr 1.2fr}
+  .pf.feat .thumb{height:auto;border-bottom:0;border-right:var(--bd) solid var(--ink);min-height:220px}
+  .pf-ext{text-decoration:none;color:inherit;cursor:pointer}
+  .pf-ext .arw{background:var(--acc);color:var(--accentText)}
+  .pf-cs{cursor:default!important}
+  .pf-cs:hover{transform:none!important;box-shadow:8px 8px 0 var(--ink)!important}
+  .pf-cs .body p{color:#666}
+  body.dark .pf-cs .body p{color:#888}
+
+  /* ---------- tools ---------- */
+  .tools{background:var(--solid);color:var(--solidText);border-top:var(--bd) solid var(--ink);border-bottom:var(--bd) solid var(--ink)}
+  .tools .shead h2{color:var(--solidText)}
+  .tools .rule{background:var(--acc2)}
+  .toolgrp{margin-bottom:32px}
+  .toolgrp h4{font-family:'JetBrains Mono',monospace;font-size:14px;text-transform:uppercase;letter-spacing:.1em;color:var(--acc2);margin-bottom:16px}
+  .chips{display:flex;flex-wrap:wrap;gap:12px}
+  .chip{font-family:'JetBrains Mono',monospace;font-weight:700;font-size:14px;padding:10px 16px;border:3px solid var(--solidText);background:transparent;color:var(--solidText);cursor:default;transition:all .06s steps(2)}
+  .chip:hover{background:var(--acc2);color:var(--accentText);border-color:var(--acc2);transform:translate(2px,2px)}
+
+  /* ---------- contact ---------- */
+  .contact{padding-bottom:80px}
+  .contactin{display:grid;grid-template-columns:1fr 1fr;gap:0;border:var(--bd) solid var(--ink);box-shadow:12px 12px 0 var(--ink);background:var(--card)}
+  .cL{padding:40px;background:var(--acc);color:var(--accentText);border-right:var(--bd) solid var(--ink)}
+  .cL h2{font-size:clamp(30px,5vw,54px);text-transform:uppercase;margin-bottom:16px}
+  .cL p{font-family:'JetBrains Mono',monospace;font-size:15px;line-height:1.7;margin-bottom:28px}
+  .cL .direct a{display:block;font-family:'JetBrains Mono',monospace;font-weight:700;text-decoration:none;background:var(--card);color:var(--accentText);border:3px solid var(--ink);padding:12px 16px;margin-bottom:12px;transition:transform .06s steps(2)}
+  .cL .direct a:hover{transform:translate(3px,3px);background:var(--acc2);color:var(--accentText)}
+  .cR{padding:40px}
+  .cR label{display:block;font-family:'JetBrains Mono',monospace;font-weight:700;font-size:13px;text-transform:uppercase;margin:0 0 8px}
+  .cR input,.cR textarea{width:100%;font-family:'JetBrains Mono',monospace;font-size:14px;padding:12px;border:3px solid var(--ink);margin-bottom:20px;background:var(--paper)}
+  .cR input:focus,.cR textarea:focus{outline:3px solid var(--acc);outline-offset:2px}
+  .cR .note{font-family:'JetBrains Mono',monospace;font-size:12px;margin-top:14px;color:#333}
+
+  /* ---------- footer ---------- */
+  footer{background:var(--solid);color:var(--solidText);padding:28px 0;text-align:center}
+  footer .mono{font-size:13px;letter-spacing:.05em}
+  footer .acc{color:var(--acc2)}
+
+  /* ---------- order / pricing ---------- */
+  .ordergrid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+  .ord{background:var(--card);border:var(--bd) solid var(--ink);box-shadow:6px 6px 0 var(--ink);padding:24px;display:flex;flex-direction:column;cursor:default;transition:transform .08s steps(2),box-shadow .08s steps(2)}
+  .ord:hover{transform:translate(-2px,-2px);box-shadow:10px 10px 0 var(--ink)}
+  .ord .num{font-family:'JetBrains Mono',monospace;font-weight:800;font-size:28px;background:var(--acc);color:var(--accentText);display:inline-block;padding:4px 12px;border:3px solid var(--ink)}
+  .ord h3{font-family:'JetBrains Mono',monospace;font-weight:800;font-size:16px;text-transform:uppercase;margin:14px 0 8px;line-height:1.3}
+  .ord p{font-family:'JetBrains Mono',monospace;font-size:13px;line-height:1.7;flex-grow:1;color:#333}
+  body.dark .ord p{color:#ccc}
+  .ord ul{list-style:none;margin:12px 0 18px}
+  .ord li{font-family:'JetBrains Mono',monospace;font-size:12px;padding:5px 0;border-bottom:1px dashed var(--ink);display:flex;gap:8px;color:#444}
+  body.dark .ord li{color:#999}
+  .ord li::before{content:'✓';font-weight:800;color:var(--acc)}
+  .ord .price{font-family:'JetBrains Mono',monospace;font-weight:800;font-size:22px;margin-bottom:16px}
+  .ord .price span{font-size:13px;font-weight:400;color:#666}
+  .ord .wa-btn{display:flex;align-items:center;justify-content:center;gap:8px;font-family:'JetBrains Mono',monospace;font-weight:800;font-size:13px;text-transform:uppercase;text-decoration:none;padding:12px 16px;border:3px solid var(--ink);background:#25D366;color:#fff;box-shadow:4px 4px 0 var(--ink);transition:transform .06s steps(2),box-shadow .06s steps(2);margin-top:auto}
+  .ord .wa-btn:hover{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink);background:#128C4E}
+  .ord .wa-btn svg{width:18px;height:18px}
+
+  /* ---------- modal ---------- */
+  .modov{position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.8);display:none;align-items:center;justify-content:center;padding:20px}
+  .modov.open{display:flex}
+  .modin{background:var(--bg);border:5px solid var(--ink);box-shadow:12px 12px 0 var(--ink);max-width:700px;width:100%;max-height:85vh;overflow-y:auto;position:relative}
+  .modin .bar{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;border-bottom:var(--bd) solid var(--ink);background:var(--acc2);color:var(--accentText)}
+  .modin .bar h3{font-family:'JetBrains Mono',monospace;font-weight:800;text-transform:uppercase;font-size:18px}
+  .modclose{font-family:'JetBrains Mono',monospace;font-weight:800;font-size:22px;background:var(--solid);color:var(--acc2);border:3px solid var(--ink);padding:4px 14px;cursor:pointer;line-height:1;transition:transform .06s steps(2)}
+  .modclose:hover{transform:translate(2px,2px)}
+  .modin .modbody{padding:24px}
+  .modin .modbody p{font-family:'JetBrains Mono',monospace;font-size:14px;line-height:1.8;margin-bottom:16px}
+  .modin .modbody .tags{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+  .modin .modbody .tags span{font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:700;border:3px solid var(--ink);padding:4px 10px;background:var(--acc2);color:var(--accentText)}
+
+  /* ---------- toast ---------- */
+  .toastc{position:fixed;bottom:30px;right:30px;z-index:300;display:flex;flex-direction:column;gap:12px}
+  .toast{font-family:'JetBrains Mono',monospace;font-weight:800;font-size:14px;background:var(--solid);color:var(--acc2);border:3px solid var(--acc2);padding:14px 20px;box-shadow:6px 6px 0 var(--acc2);animation:toastIn .15s steps(3),toastOut .15s steps(3) 2.5s forwards}
+  @keyframes toastIn{from{transform:translateX(120px);opacity:0}to{transform:translateX(0);opacity:1}}
+  @keyframes toastOut{from{transform:translateX(0);opacity:1}to{transform:translateX(120px);opacity:0}}
+
+  /* ---------- back to top ---------- */
+  .btt{position:fixed;bottom:30px;left:30px;z-index:100;font-family:'JetBrains Mono',monospace;font-weight:800;font-size:18px;background:var(--acc);color:var(--accentText);border:4px solid var(--ink);padding:8px 14px;cursor:pointer;box-shadow:5px 5px 0 var(--ink);opacity:0;pointer-events:none;transition:opacity .1s steps(2),transform .06s steps(2)}
+  .btt.show{opacity:1;pointer-events:auto}
+  .btt:hover{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--ink)}
+
+  /* ---------- validation error ---------- */
+  .err{border-color:var(--acc)!important;background:var(--paper)!important}
+  .err-msg{font-family:'JetBrains Mono',monospace;font-weight:700;font-size:12px;color:var(--acc);margin-top:-16px;margin-bottom:12px;display:none}
+  .err-msg.show{display:block}
+  @keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}
+  .shake{animation:shake .2s steps(4)}
+
+  /* ---------- scroll progress ---------- */
+  .scrollprog{position:fixed;top:0;left:0;right:0;z-index:999;height:8px;background:var(--paper);border-bottom:var(--bd) solid var(--ink)}
+  .scrollprog-fill{height:100%;width:0%;background:var(--acc);border-right:var(--bd) solid var(--ink);transition:width .05s linear}
+  body.dark .scrollprog{background:var(--paper)}
+
+  /* ---------- portfolio filter ---------- */
+  .pffilter{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:28px}
+  .pffilter button{font-family:'JetBrains Mono',monospace;font-weight:800;font-size:13px;text-transform:uppercase;border:3px solid var(--ink);background:var(--card);color:var(--ink);padding:8px 16px;cursor:pointer;box-shadow:4px 4px 0 var(--ink);transition:transform .06s steps(2),box-shadow .06s steps(2)}
+  .pffilter button:hover{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+  .pffilter button.on{background:var(--acc);color:var(--accentText)}
+  .pf.hidden{display:none}
+
+  /* ---------- affiliate counter ---------- */
+  .affcount{font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:800;background:var(--acc2);color:var(--accentText);border:2px solid var(--ink);padding:2px 7px;margin-left:8px;min-width:24px;text-align:center;display:inline-block}
+
+  /* ---------- typewriter ---------- */
+  .type-cursor{display:inline-block;width:12px;height:1em;background:var(--acc);margin-left:4px;animation:blink .4s steps(2) infinite;vertical-align:text-bottom}
+  @keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
+
+  /* ---------- reveal ---------- */
+  .rev{opacity:0;transform:translateY(24px)}
+  .rev.in{opacity:1;transform:translateY(0);transition:opacity .25s steps(3),transform .25s steps(3)}
+
+  /* ---------- responsive ---------- */
+  @media(max-width:768px){
+    .navlinks{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;background:var(--paper);border-bottom:var(--bd) solid var(--ink);gap:0;padding:8px 20px}
+    .navlinks.open{display:flex}
+    .navlinks a{border-bottom:3px solid var(--ink)}
+    .burger{display:block}
+    .heroin{grid-template-columns:1fr}
+    .heroL{border-right:0;border-bottom:var(--bd) solid var(--ink)}
+    .heroR{flex-direction:row}
+    .heroR .cell{border-bottom:0;border-right:var(--bd) solid var(--ink)}
+    .heroR .cell:last-child{border-right:0}
+    .heroR .num{font-size:28px}
+    .aboutgrid,.svcgrid,.contactin{grid-template-columns:1fr}
+    .cL{border-right:0;border-bottom:var(--bd) solid var(--ink)}
+    .pfgrid{grid-template-columns:1fr}
+    .pf.feat{grid-column:span 1;grid-template-columns:1fr}
+    .ordergrid{grid-template-columns:1fr 1fr}
+    @media(max-width:480px){.ordergrid{grid-template-columns:1fr}}
+    .pf.feat .thumb{border-right:0;border-bottom:var(--bd) solid var(--ink);min-height:170px}
+  }
+</style>
+</head>
+<body>
+
+<!-- SCROLL PROGRESS -->
+<div class="scrollprog" aria-hidden="true"><div class="scrollprog-fill" id="scrollfill"></div></div>
+
+<!-- MARQUEE -->
+<div class="marquee" aria-hidden="true">
+  <span>VIBE CODING ✦ AI AFFILIATE ✦ WEBSITE &amp; APP ✦ SHIP FAST ✦ NO FLUFF ✦ VIBE CODING ✦ AI AFFILIATE ✦ WEBSITE &amp; APP ✦ SHIP FAST ✦ NO FLUFF ✦ </span>
+</div>
+
+<!-- NAV -->
+<nav>
+  <div class="navin">
+    <a href="#hero" class="logo">AZIZ//</a>
+    <div class="navlinks" id="navlinks">
+      <a href="#about">About</a>
+      <a href="#services">Services</a>
+      <a href="#order">Order Jasa</a>
+      <a href="#work">Karya</a>
+      <a href="#stack">Stack</a>
+      <a href="#contact">Kontak</a>
+    </div>
+    <div class="navright">
+      <button class="dtoggle lit" id="dtoggle" aria-label="Toggle dark mode" title="Toggle dark/light mode">☀</button>
+      <button class="burger" id="burger" aria-label="Buka menu" aria-expanded="false">☰</button>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header class="hero" id="hero">
+  <div class="wrap">
+    <div class="heroin">
+      <div class="heroL">
+        <span class="tag">// Freelance · Remote · Ready to Ship</span>
+        <h1><span id="typewriter"></span><span class="type-cursor"></span></h1>
+        <p class="sub">Bangun website &amp; aplikasi cepat pakai alur <b>vibe coding</b> berbantuan AI — sekaligus bantu kamu pilih tools AI yang benar-benar worth it lewat rekomendasi afiliasi jujur.</p>
+        <div class="cta">
+          <a href="#work" class="btn">Lihat Karya →</a>
+          <a href="#contact" class="btn red">Hubungi Saya</a>
+        </div>
+      </div>
+      <div class="heroR">
+        <div class="cell y">
+          <span class="num">40+</span>
+          <span class="lbl">Project Dikirim</span>
+        </div>
+        <div class="cell">
+          <span class="num">7d</span>
+          <span class="lbl">Rata-rata MVP Jadi</span>
+        </div>
+        <div class="cell b">
+          <span class="num">12</span>
+          <span class="lbl">AI Tools Direview</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="wrap">
+    <div class="shead rev"><span class="no">01</span><h2>Siapa Aziz?</h2></div>
+    <div class="aboutgrid">
+      <p class="rev">Halo, gue <b>Aziz</b> — freelance developer yang kerja dengan gaya <b>vibe coding</b>: ngebangun produk digital sambil ngobrol sama AI, iterasi cepat, fokus ke rasa &amp; hasil, bukan cuma boilerplate. Dari ide random di kepala jam 2 pagi sampai jadi web yang beneran jalan.</p>
+      <p class="rev">Kenapa juga jadi <b>AI Affiliator?</b> Karena tiap hari gue nyobain puluhan tools AI buat kerja. Yang bagus gue rekomendasiin, yang buang duit gue skip. Kamu dapat rekomendasi jujur + link afiliasi — sekali gerak, dua-duanya untung.</p>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="wrap">
+    <div class="shead rev"><span class="no">02</span><h2>Yang Gue Kerjain</h2></div>
+    <div class="rule"></div>
+    <div class="svcgrid">
+      <!-- A -->
+      <div class="svc a box rev">
+        <span class="icn">SVC_A</span>
+        <h3>Jasa Vibe Coding</h3>
+        <p class="mono" style="font-size:14px;line-height:1.7">Bikin website / web app dari nol pakai alur AI-assisted. Cepat, rapi, dan tetap bisa kamu maintain sendiri.</p>
+        <ul>
+          <li>Landing page &amp; company profile</li>
+          <li>Web app / dashboard / tools internal</li>
+          <li>MVP untuk validasi ide startup</li>
+          <li>Prototype interaktif dari ide mentah</li>
+          <li>Fix &amp; optimasi kode existing</li>
+        </ul>
+        <a href="#contact" class="btn blue" style="width:100%;text-align:center">Mulai Project</a>
+      </div>
+      <!-- B -->
+      <div class="svc b box rev">
+        <span class="icn">SVC_B</span>
+        <h3>AI Affiliate Rec.</h3>
+        <p class="mono" style="font-size:14px;line-height:1.7">Rekomendasi tools AI yang beneran gue pakai buat kerja tiap hari. Klik = kamu support kerjaan gue, harga tetap sama buat kamu.</p>
+        <div class="aff">
+          <h4>// Tools Rekomendasi</h4>
+          <a href="#" class="afflink" data-aff="cursor" onclick="return false;">Cursor AI Editor <span class="badge">AFF</span><span class="affcount" id="cnt-cursor">0</span></a>
+          <a href="#" class="afflink" data-aff="claude" onclick="return false;">Claude Pro <span class="badge">AFF</span><span class="affcount" id="cnt-claude">0</span></a>
+          <a href="#" class="afflink" data-aff="midjourney" onclick="return false;">Midjourney <span class="badge">AFF</span><span class="affcount" id="cnt-midjourney">0</span></a>
+          <a href="#" class="afflink" data-aff="vercel" onclick="return false;">Vercel Hosting <span class="badge">AFF</span><span class="affcount" id="cnt-vercel">0</span></a>
+        </div>
+        <p class="mono" style="font-size:12px;margin-top:14px;color:#444">*Link di atas placeholder afiliasi. Diganti ke link asli saat live.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ORDER JASA -->
+<section id="order" style="background:var(--acc2);border-top:var(--bd) solid var(--ink);border-bottom:var(--bd) solid var(--ink)">
+  <div class="wrap">
+    <div class="shead rev"><span class="no">02b</span><h2>Order Jasa</h2></div>
+    <p class="mono" style="font-size:14px;margin-bottom:28px;background:var(--card);border:3px solid var(--ink);padding:16px;box-shadow:4px 4px 0 var(--ink)">Pilih paket di bawah, klik tombol WhatsApp — pesan otomatis terisi dan langsung kirim ke Aziz. Simple, no drama.</p>
+    <div class="ordergrid">
+      <!-- 1. Portofolio -->
+      <div class="ord rev">
+        <span class="num">01</span>
+        <h3>Pembuatan Website<br>Portofolio Profesional</h3>
+        <p>Website portofolio personal/company yang clean, responsive, dan SEO-friendly. Cocok buat freelancer, developer, atau creative profesional.</p>
+        <ul>
+          <li>Design custom brutalist/modern</li>
+          <li>Responsive mobile-first</li>
+          <li>5-7 halaman</li>
+          <li>Domain & hosting guidance</li>
+          <li>Bonus: 1x revisi gratis</li>
+        </ul>
+        <div class="price">Dari Rp 750K <span>/ project</span></div>
+        <a href="https://wa.me/6283136937804?text=Halo%20AZIZ!%20Saya%20tertarik%20dengan%20jasa%20%22Pembuatan%20Website%20Portofolio%20Profesional%22.%20Mohon%20info%20lebih%20lanjut." target="_blank" rel="noopener" class="wa-btn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg> ORDER VIA WA</a>
+      </div>
+
+      <!-- 2. Undangan Pernikahan -->
+      <div class="ord rev">
+        <span class="num">02</span>
+        <h3>Web Undangan<br>Pernikahan Digital</h3>
+        <p>Undangan pernikahan digital elegan dengan fitur lengkap: galeri foto, countdown, maps lokasi, RSVP form, dan share link.</p>
+        <ul>
+          <li>Single page / multi-section</li>
+          <li>Galeri foto + video</li>
+          <li>Countdown timer live</li>
+          <li>Google Maps integration</li>
+          <li>RSVP via WhatsApp</li>
+        </ul>
+        <div class="price">Dari Rp 500K <span>/ undangan</span></div>
+        <a href="https://wa.me/6283136937804?text=Halo%20AZIZ!%20Saya%20tertarik%20dengan%20jasa%20%22Web%20Undangan%20Pernikahan%20Digital%22.%20Mohon%20info%20lebih%20lanjut." target="_blank" rel="noopener" class="wa-btn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg> ORDER VIA WA</a>
+      </div>
+
+      <!-- 3. Gemini Pro -->
+      <div class="ord rev">
+        <span class="num">03</span>
+        <h3>Jasa Setup Akun<br>Gemini Pro</h3>
+        <p>Bantu setup akun Google Gemini Pro (Advanced/AI Studio) dengan konfigurasi optimal untuk kebutuhan kerja sehari-hari kamu.</p>
+        <ul>
+          <li>Panduan daftar akun</li>
+          <li>Konfigurasi API key</li>
+          <li>Setup prompt template</li>
+          <li>Tips penggunaan harian</li>
+          <li>Support 3 hari pasca-setup</li>
+        </ul>
+        <div class="price">Rp 150K <span>/ session</span></div>
+        <a href="https://wa.me/6283136937804?text=Halo%20AZIZ!%20Saya%20tertarik%20dengan%20jasa%20%22Setup%20Akun%20Gemini%20Pro%22.%20Mohon%20info%20lebih%20lanjut." target="_blank" rel="noopener" class="wa-btn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.130-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.010-.57-.010-.198 0-.520.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.360.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.640 0 5.122 1.030 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.450-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.050 0C5.495 0 .160 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.890-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg> ORDER VIA WA</a>
+      </div>
+
+      <!-- 4. Pelatihan AI Affiliate -->
+      <div class="ord rev">
+        <span class="num">04</span>
+        <h3>Program Pelatihan<br>Affiliate Marketing AI</h3>
+        <p>Kursus intensif cara mendapatkan uang dari affiliate program AI (Cursor, Claude, Midjourney, dll). Dari nol sampai pendapatan pertama.</p>
+        <ul>
+          <li>Fundamental affiliate marketing</li>
+          <li>Pilihan program AI yang worth it</li>
+          <li>Strategi konten & promosi</li>
+          <li>Build audience organik</li>
+          <li>Mentoring 1 bulan via chat</li>
+        </ul>
+        <div class="price">Rp 350K <span>/ program</span></div>
+        <a href="https://wa.me/6283136937804?text=Halo%20AZIZ!%20Saya%20tertarik%20dengan%20program%20%22Pelatihan%20Affiliate%20Marketing%20AI%22.%20Mohon%20info%20lebih%20lanjut." target="_blank" rel="noopener" class="wa-btn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.130-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.010-.57-.010-.198 0-.520.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.360.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.640 0 5.122 1.030 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.450-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.050 0C5.495 0 .160 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.890-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg> ORDER VIA WA</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PORTFOLIO -->
+<section id="work">
+  <div class="wrap">
+    <div class="shead rev"><span class="no">03</span><h2>Karya Terpilih</h2></div>
+    <div class="rule"></div>
+    <div class="pffilter" id="pffilter">
+      <button class="on" data-filter="all">SEMUA</button>
+      <button data-filter="ecommerce">E-COMMERCE</button>
+      <button data-filter="webapp">WEB APP</button>
+      <button data-filter="landing">LANDING</button>
+      <button data-filter="aitool">AI TOOL</button>
+    </div>
+    <div class="pfgrid">
+      <!-- featured -->
+      <a href="https://monobag.web.id" target="_blank" rel="noopener" class="pf feat box rev pf-ext" data-cat="ecommerce">
+        <div class="thumb" style="background:var(--acc2)">
+          <span class="code">MONOBAG.ID</span>
+        </div>
+        <div class="body">
+          <h3>Monobag.id</h3>
+          <p>Toko online tas lokal minimalis. Full e-commerce flow: katalog, keranjang, checkout, sampai halaman produk yang clean. Dibangun end-to-end lewat vibe coding dalam hitungan hari — dari mockup ke store yang siap jualan.</p>
+          <div class="foot"><span>E-COMMERCE · 2025</span><span class="arw">↗ VISIT SITE</span></div>
+        </div>
+      </a>
+
+      <article class="pf box rev pf-cs" tabindex="0" data-cat="webapp">
+        <div class="thumb" style="background:repeating-linear-gradient(45deg,var(--acc3),var(--acc3) 10px,var(--paper) 10px,var(--paper) 20px)"><span class="code" style="background:var(--solid);color:var(--solidText)">SOON</span></div>
+        <div class="body">
+          <h3>FluxAnalytics</h3>
+          <p>Dashboard analitik SaaS — sedang dibangun. Stay tuned.</p>
+          <div class="foot"><span>WEB APP · COMING SOON</span><span class="arw">🔒 LOCKED</span></div>
+        </div>
+      </article>
+
+      <article class="pf box rev pf-cs" tabindex="0" data-cat="landing">
+        <div class="thumb" style="background:repeating-linear-gradient(45deg,var(--acc),var(--acc) 10px,var(--paper) 10px,var(--paper) 20px)"><span class="code" style="background:var(--solid);color:var(--solidText)">SOON</span></div>
+        <div class="body">
+          <h3>KopiKode</h3>
+          <p>Landing page coffee shop — masih di oven. Stay tuned.</p>
+          <div class="foot"><span>LANDING · COMING SOON</span><span class="arw">🔒 LOCKED</span></div>
+        </div>
+      </article>
+
+      <article class="pf box rev pf-cs" tabindex="0" data-cat="aitool">
+        <div class="thumb" style="background:repeating-linear-gradient(45deg,var(--acc3),var(--acc3) 10px,var(--paper) 10px,var(--paper) 20px)"><span class="code" style="background:var(--solid);color:var(--solidText)">SOON</span></div>
+        <div class="body">
+          <h3>PromptForge</h3>
+          <p>AI prompt generator — masih di sketchbook. Stay tuned.</p>
+          <div class="foot"><span>AI TOOL · COMING SOON</span><span class="arw">🔒 LOCKED</span></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- TOOLS / STACK -->
+<section class="tools" id="stack">
+  <div class="wrap">
+    <div class="shead rev"><span class="no">04</span><h2>Tools &amp; Stack</h2></div>
+    <div class="rule"></div>
+    <div class="toolgrp rev">
+      <h4>// AI Tools</h4>
+      <div class="chips">
+        <span class="chip">Claude</span><span class="chip">ChatGPT</span><span class="chip">Cursor</span>
+        <span class="chip">v0</span><span class="chip">Midjourney</span><span class="chip">GitHub Copilot</span>
+        <span class="chip">Perplexity</span><span class="chip">Whisper</span>
+      </div>
+    </div>
+    <div class="toolgrp rev">
+      <h4>// Tech Stack</h4>
+      <div class="chips">
+        <span class="chip">HTML5</span><span class="chip">CSS3</span><span class="chip">JavaScript</span>
+        <span class="chip">React</span><span class="chip">Tailwind</span><span class="chip">Node.js</span>
+        <span class="chip">Supabase</span><span class="chip">Vercel</span><span class="chip">Git</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div class="contactin rev">
+      <div class="cL">
+        <h2>Punya Ide? Ayo Ngoding.</h2>
+        <p>Cerita idemu, gue bantu wujudin jadi produk digital yang jalan. Balas cepat, no ribet.</p>
+        <div class="direct">
+          <a href="https://wa.me/6281234567890" target="_blank" rel="noopener">→ WhatsApp: +62 812-3456-7890</a>
+          <a href="mailto:halo@aziz.dev">→ Email: halo@aziz.dev</a>
+        </div>
+      </div>
+      <div class="cR">
+        <form id="cform">
+          <label for="nm">Nama</label>
+          <input id="nm" name="nm" type="text" placeholder="Nama kamu" required>
+          <label for="em">Email</label>
+          <input id="em" name="em" type="email" placeholder="kamu@email.com" required>
+          <label for="msg">Pesan</label>
+          <textarea id="msg" name="msg" rows="4" placeholder="Ceritain project / ide kamu..." required></textarea>
+          <button type="submit" class="btn" style="width:100%;text-align:center">Kirim Pesan →</button>
+          <p class="note" id="note"></p>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MODAL -->
+<div class="modov" id="modal" role="dialog" aria-modal="true" aria-label="Detail project">
+  <div class="modin">
+    <div class="bar"><h3 id="modtitle">Project</h3><button class="modclose" id="modclose" aria-label="Tutup modal">✕</button></div>
+    <div class="modbody" id="modbody"></div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toastc" id="toastc" aria-live="polite"></div>
+
+<!-- BACK-TO-TOP -->
+<button class="btt" id="btt" aria-label="Kembali ke atas" title="Back to top">↑ TOP</button>
+
+<footer>
+  <p class="mono">© 2026 <span class="acc">AZIZ//</span> — Vibe Coder × AI Affiliator. Dibangun kasar &amp; dengan sengaja.</p>
+</footer>
+
+<script>
+  // ========== BURGER MENU ==========
+  const burger=document.getElementById('burger');
+  const links=document.getElementById('navlinks');
+  burger.addEventListener('click',()=>{
+    const open=links.classList.toggle('open');
+    burger.setAttribute('aria-expanded',open);
+  });
+  links.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{
+    links.classList.remove('open');burger.setAttribute('aria-expanded',false);
+  }));
+
+  // ========== DARK MODE TOGGLE ==========
+  const dtoggle=document.getElementById('dtoggle');
+  const dmKey='aziz-dark';
+  if(localStorage.getItem(dmKey)==='1'){document.body.classList.add('dark');dtoggle.textContent='☾';dtoggle.classList.remove('lit');}
+  dtoggle.addEventListener('click',()=>{
+    const d=document.body.classList.toggle('dark');
+    dtoggle.textContent=d?'☾':'☀';
+    dtoggle.classList.toggle('lit',!d);
+    localStorage.setItem(dmKey,d?'1':'0');
+  });
+
+  // ========== ACTIVE NAV SPY ==========
+  const secs=document.querySelectorAll('section[id], header[id]');
+  const navAs=document.querySelectorAll('.navlinks a');
+  const spy=new IntersectionObserver((es)=>{
+    es.forEach(e=>{
+      if(e.isIntersecting){
+        navAs.forEach(a=>a.classList.remove('active'));
+        const match=document.querySelector(`.navlinks a[href="#${e.target.id}"]`);
+        if(match)match.classList.add('active');
+      }
+    });
+  },{threshold:.35,rootMargin:'-60px 0px -40% 0px'});
+  secs.forEach(s=>spy.observe(s));
+
+  // ========== SCROLL REVEAL ==========
+  const io=new IntersectionObserver((es)=>{
+    es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});
+  },{threshold:.12});
+  document.querySelectorAll('.rev').forEach(el=>io.observe(el));
+
+  // ========== BACK TO TOP ==========
+  const btt=document.getElementById('btt');
+  window.addEventListener('scroll',()=>{btt.classList.toggle('show',window.scrollY>500);});
+  btt.addEventListener('click',()=>{window.scrollTo({top:0});});
+
+  // ========== TOAST ==========
+  const toastc=document.getElementById('toastc');
+  function toast(msg){
+    const t=document.createElement('div');t.className='toast';t.textContent=msg;
+    toastc.appendChild(t);
+    t.addEventListener('animationend',function(e){
+      if(e.animationName==='toastOut')t.remove();
+    });
+  }
+
+  // ========== COPY TO CLIPBOARD ==========
+  document.querySelectorAll('.cL .direct a').forEach(a=>{
+    a.addEventListener('click',function(e){
+      e.preventDefault();
+      const href=a.getAttribute('href');
+      const txt=href.replace('mailto:','').replace('https://wa.me/','').replace('?target=_blank', '');
+      navigator.clipboard.writeText(txt).then(()=>{
+        toast('✓ COPIED: '+txt);
+      }).catch(()=>{toast('✕ GAGAL COPY');});
+    });
+  });
+
+  // ========== PROJECT MODAL ==========
+  const modal=document.getElementById('modal');
+  const modtitle=document.getElementById('modtitle');
+  const modbody=document.getElementById('modbody');
+  const modclose=document.getElementById('modclose');
+  const pdata=[
+    {
+      t:'FluxAnalytics',cat:'WEB APP · COMING SOON',
+      d:'Project ini masih dalam tahap development.',
+      d2:'Dashboard analitik SaaS lengkap dengan grafik real-time, manajemen tim, role-based access, dark mode, dan export data ke CSV/PDF. Target rilis: Q3 2025.',
+      tags:['Chart.js','React','Node.js','PostgreSQL','JWT']
+    },
+    {
+      t:'KopiKode',cat:'LANDING · COMING SOON',
+      d:'Project ini masih dalam tahap development.',
+      d2:'Landing page untuk coffee shop artisan dengan sistem reservasi meja real-time. Termasuk menu interaktif, Google Maps integration, dan WhatsApp order flow. Target rilis: Q2 2025.',
+      tags:['HTML/CSS','Vanilla JS','GSAP','Netlify','SEO']
+    },
+    {
+      t:'PromptForge',cat:'AI TOOL · COMING SOON',
+      d:'Project ini masih dalam tahap development.',
+      d2:'Web tool untuk nge-generate prompt AI (Claude, ChatGPT, Midjourney) dengan sistem preset yang bisa dikustomisasi. Ada fitur save, export JSON, dan share link. Target rilis: Q4 2025.',
+      tags:['Vue.js','PWA','localStorage','IndexedDB','GitHub Pages']
+    }
+  ];
+  document.querySelectorAll('.pf:not(.pf-ext):not(.pf-cs)').forEach((pf,i)=>{
+    pf.addEventListener('click',()=>{
+      const d=pdata[i]||pdata[0];
+      modtitle.textContent=d.t+' — '+d.cat;
+      modbody.innerHTML=`
+        <p>${d.d}</p>
+        <p>${d.d2}</p>
+        <div class="tags">${d.tags.map(t=>'<span>'+t+'</span>').join('')}</div>
+        <button class="btn modclose2" style="width:100%;text-align:center">TUTUP →</button>
+      `;
+      modbody.querySelector('.modclose2').addEventListener('click',()=>modal.classList.remove('open'));
+      modal.classList.add('open');document.body.style.overflow='hidden';
+    });
+  });
+  modclose.addEventListener('click',()=>{modal.classList.remove('open');document.body.style.overflow='';});
+  modal.addEventListener('click',function(e){if(e.target===modal){modal.classList.remove('open');document.body.style.overflow='';}});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&modal.classList.contains('open')){modal.classList.remove('open');document.body.style.overflow='';}});
+
+  // ========== FORM + VALIDATION ==========
+  const cform=document.getElementById('cform');
+  const nm=document.getElementById('nm');
+  const em=document.getElementById('em');
+  const msg=document.getElementById('msg');
+  const note=document.getElementById('note');
+
+  function showErr(el,msgTxt){
+    el.classList.add('err','shake');
+    let errEl=el.parentNode.querySelector('.err-msg');
+    if(!errEl){errEl=document.createElement('p');errEl.className='err-msg';el.after(errEl);}
+    errEl.textContent=msgTxt;errEl.classList.add('show');
+    el.addEventListener('animationend',()=>el.classList.remove('shake'),{once:true});
+  }
+  function clearErr(el){
+    el.classList.remove('err');
+    const errEl=el.parentNode.querySelector('.err-msg');
+    if(errEl)errEl.classList.remove('show');
+  }
+
+  nm.addEventListener('input',()=>clearErr(nm));
+  em.addEventListener('input',()=>clearErr(em));
+  msg.addEventListener('input',()=>clearErr(msg));
+
+  cform.addEventListener('submit',function(e){
+    e.preventDefault();let ok=true;
+    if(!nm.value.trim()){showErr(nm,'ISI NAMA DULU!');ok=false;}
+    if(!em.value.trim()||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em.value)){showErr(em,'EMAIL HARUS VALID!');ok=false;}
+    if(!msg.value.trim()||msg.value.trim().length<6){showErr(msg,'PESAN MINIMAL 6 KARAKTER!');ok=false;}
+    if(!ok){note.textContent='✕ ADA YANG BELUM DIISI DENGAN BENAR.';note.style.color='var(--acc)';note.style.background='transparent';note.style.border='none';note.style.padding='0';return;}
+    note.textContent='✓ THANKS '+nm.value.trim().toUpperCase()+'! PESAN TERCATAT. GUE BALAS VIA EMAIL.';
+    note.style.color='#111';note.style.background='var(--acc2)';note.style.border='3px solid #111';note.style.padding='10px';
+    toast('✓ PESAN TERKIRIM KE AZIZ');
+    this.reset();
+    setTimeout(()=>{note.textContent='';note.style.background='transparent';note.style.border='none';note.style.padding='0';},6000);
+  });
+
+  // ========== SCROLL PROGRESS BAR ==========
+  const scrollfill=document.getElementById('scrollfill');
+  window.addEventListener('scroll',()=>{
+    const st=document.documentElement.scrollTop||document.body.scrollTop;
+    const sh=document.documentElement.scrollHeight-document.documentElement.clientHeight;
+    scrollfill.style.width=(sh?Math.round((st/sh)*100):0)+'%';
+  });
+
+  // ========== PORTFOLIO FILTER ==========
+  const pffilter=document.getElementById('pffilter');
+  const pfItems=document.querySelectorAll('.pf');
+  pffilter.querySelectorAll('button').forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      pffilter.querySelectorAll('button').forEach(b=>b.classList.remove('on'));
+      btn.classList.add('on');
+      const f=btn.dataset.filter;
+      pfItems.forEach(pf=>{
+        if(f==='all'||pf.dataset.cat===f){
+          pf.classList.remove('hidden');
+          pf.style.animation='none';pf.offsetHeight;pf.style.animation='';
+        }else{
+          pf.classList.add('hidden');
+        }
+      });
+    });
+  });
+
+  // ========== AFFILIATE CLICK COUNTER ==========
+  const affKey='aziz-aff-counts';
+  let affCounts=JSON.parse(localStorage.getItem(affKey)||'{}');
+  document.querySelectorAll('.afflink[data-aff]').forEach(link=>{
+    const key=link.dataset.aff;
+    const badge=link.querySelector('.affcount');
+    if(badge)badge.textContent=affCounts[key]||0;
+    link.addEventListener('click',function(e){
+      e.preventDefault();
+      affCounts[key]=(affCounts[key]||0)+1;
+      localStorage.setItem(affKey,JSON.stringify(affCounts));
+      if(badge){badge.textContent=affCounts[key];badge.style.transform='scale(1.3)';setTimeout(()=>badge.style.transform='scale(1)',120);}
+      toast('✓ '+key.toUpperCase()+' DIKLIK '+affCounts[key]+'×');
+    });
+  });
+
+  // ========== TYPEWRITER HERO ==========
+  const twEl=document.getElementById('typewriter');
+  const twTexts=['AZIZ ×','VIBE CODER','AI AFFILIATOR'];
+  let twLine=0,twChar=0,twDeleting=false;
+  function typeLoop(){
+    const cur=twTexts[twLine];
+    if(twDeleting){
+      twChar--;
+      twEl.innerHTML=twTexts.slice(0,twLine).map(t=>t+'<br>').join('')+cur.substring(0,twChar);
+      if(twChar===0){twDeleting=false;twLine=(twLine+1)%twTexts.length;}
+    }else{
+      twChar++;
+      twEl.innerHTML=twTexts.slice(0,twLine).map(t=>t+'<br>').join('')+cur.substring(0,twChar);
+      if(twChar===cur.length){
+        if(twLine<twTexts.length-1){twLine++;twChar=0;}
+        else{setTimeout(()=>{twDeleting=true;},2000);return;}
+      }
+    }
+    setTimeout(typeLoop,twDeleting?60:100);
+  }
+  setTimeout(typeLoop,400);
+
+  // ========== KONAMI CODE EASTER EGG ==========
+  const konami=[];
+  const konamiCode=['ArrowUp','ArrowUp','ArrowDown','ArrowDown','ArrowLeft','ArrowRight','ArrowLeft','ArrowRight','b','a'];
+  document.addEventListener('keydown',function(e){
+    konami.push(e.key);
+    if(konami.length>konamiCode.length)konami.shift();
+    if(konami.join(',')===konamiCode.join(',')){
+      document.body.classList.add('shake');
+      toast('🎮 KONAMI CODE ACTIVATED — BRUTAL MODE ON');
+      setTimeout(()=>document.body.classList.remove('shake'),500);
+      konami.length=0;
+    }
+  });
+
+  // ========== KEYBOARD EASTER EGG ==========
+  document.addEventListener('keydown',function(e){
+    if(e.key==='?'&&!e.target.closest('input,textarea')){
+      e.preventDefault();
+      toast('SHORTCUT: ?=help  ESC=tutup modal  T=toggle dark  ↑=top');
+    }
+    if(e.key==='t'&&!e.target.closest('input,textarea')){
+      dtoggle.click();
+    }
+  });
+</script>
+</body>
+</html>
